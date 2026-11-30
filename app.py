@@ -440,6 +440,95 @@ normas_info = {
 
 st.info(normas_info[norma])
 
+st.divider()
+
+st.header("9. Evaluación de impactos ambientales")
+
+st.write(
+    "Identificación de los principales impactos ambientales "
+    "asociados a la construcción y operación de una planta "
+    "de digestión anaerobia."
+)
+
+st.subheader("Impactos ambientales")
+
+impactos = {
+    "Impactos positivos": [
+        "Reducción de residuos orgánicos enviados a disposición final.",
+        "Aprovechamiento energético del biogás.",
+        "Posible reducción de emisiones de metano.",
+        "Obtención de digestato aprovechable, previo tratamiento y control."
+    ],
+    "Impactos negativos potenciales": [
+        "Generación de olores por manejo inadecuado de residuos.",
+        "Riesgo de fugas de biogás y metano.",
+        "Generación de lixiviados y aguas residuales.",
+        "Ruido por operación de equipos y generadores.",
+        "Riesgos de incendio o explosión por manejo del biogás."
+    ]
+}
+
+tipo_impacto = st.selectbox(
+    "Selecciona el tipo de impacto",
+    ["Impactos positivos", "Impactos negativos potenciales"],
+    key="tipo_impacto"
+)
+
+for impacto in impactos[tipo_impacto]:
+    st.write(f"- {impacto}")
+
+st.subheader("Estimación de emisiones evitadas (CO₂ equivalente)")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    eficiencia_captura = st.number_input(
+        "Eficiencia de captura de metano (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=90.0,
+        step=1.0,
+        key="eficiencia_captura"
+    )
+    pcg_metano = st.number_input(
+        "Potencial de calentamiento global del metano (GWP)",
+        min_value=1.0,
+        value=28.0,
+        step=1.0,
+        key="pcg_metano"
+    )
+
+with col2:
+    eficiencia_destruccion = st.number_input(
+        "Eficiencia de destrucción térmica del metano (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=98.0,
+        step=1.0,
+        key="eficiencia_destruccion"
+    )
+    factor_emision_red = st.number_input(
+        "Factor de emisión eléctrico nacional (kg CO₂e/kWh)",
+        min_value=0.0,
+        value=0.45,
+        step=0.01,
+        key="factor_emision_red"
+    )
+
+densidad_metano = 0.69  # kg/m³ en condiciones estándar de operación
+
+metano_destruido = metano_m3_dia * (eficiencia_captura / 100) * (eficiencia_destruccion / 100)
+co2e_metano_dia = (metano_destruido * densidad_metano * pcg_metano) / 1000
+co2e_electricidad_dia = (electricidad_neta * factor_emision_red) / 1000
+co2e_total_anual = (co2e_metano_dia + co2e_electricidad_dia) * 365
+
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("Metano destruido", f"{metano_destruido:,.2f} m³/día")
+col2.metric("CO₂e evitado por metano", f"{co2e_metano_dia:,.2f} t/día")
+col3.metric("CO₂e evitado por electricidad", f"{co2e_electricidad_dia:,.2f} t/día")
+col4.metric("Potencial anual estimado", f"{co2e_total_anual:,.2f} t CO₂e/año")
+
+
 
 
 
