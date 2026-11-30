@@ -621,6 +621,130 @@ digestato_info = {
 
 st.success(digestato_info[uso_digestato])
 
+st.divider()
+
+st.header("12. Evaluación económica y rentabilidad (20 años)")
+st.write(
+    "Estima la inversión inicial (CAPEX), costos operativos (OPEX), "
+    "ingresos anuales y los indicadores financieros del proyecto (VAN, TIR y PRI)."
+)
+
+# Potencia instalada estimada (22 h/día de operación del motogenerador)
+potencia_kw = electricidad_bruta / 22.0
+digestato_t_anual = max(0.0, ((residuos_aprovechables - biogas_m3_dia * 1.15) * 365) / 1000.0)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Ingresos unitarios")
+    tarifa_elec = st.number_input(
+        "Tarifa eléctrica ($/kWh)",
+        min_value=0.0,
+        value=0.095,
+        step=0.005,
+        format="%.3f",
+        key="tarifa_elec"
+    )
+    tipping_fee = st.number_input(
+        "Disposición evitada / Tipping Fee ($/t FORSU)",
+        min_value=0.0,
+        value=18.0,
+        step=1.0,
+        key="tipping_fee"
+    )
+    precio_fert = st.number_input(
+        "Precio biofertilizante / digestato ($/t)",
+        min_value=0.0,
+        value=25.0,
+        step=1.0,
+        key="precio_fert"
+    )
+    bono_co2 = st.number_input(
+        "Bono de carbono ($/t CO₂eq)",
+        min_value=0.0,
+        value=12.0,
+        step=1.0,
+        key="bono_co2"
+    )
+
+with col2:
+    st.subheader("Costos de inversión y tasa de descuento")
+    costo_dig_m3 = st.number_input(
+        "Costo unitario del digestor ($/m³)",
+        min_value=0.0,
+        value=420.0,
+        step=10.0,
+        key="costo_dig_m3"
+    )
+    costo_chp_kw = st.number_input(
+        "Costo unitario del motogenerador ($/kW)",
+        min_value=0.0,
+        value=1350.0,
+        step=50.0,
+        key="costo_chp_kw"
+    )
+    wacc_pct = st.slider(
+        "Tasa de descuento WACC (%)",
+        min_value=4.0,
+        max_value=18.0,
+        value=12.0,
+        step=0.5,
+        key="wacc_pct"
+    )
+
+# Cálculos económicos (horizonte de 20 años)
+inv_dig = volumen_diseno * costo_dig_m3
+inv_chp = potencia_kw * costo_chp_kw
+inv_pre = (residuos_aprovechables / 1000.0) * 3800.0
+inv_otr = (inv_dig + inv_chp) * 0.16
+
+capex = inv_dig + inv_chp + inv_pre + inv_otr
+opex = capex * 0.045
+
+ing_elec = (electricidad_neta * 365.0) * tarifa_elec
+ing_tip = ((residuos_aprovechables * 365.0) / 1000.0) * tipping_fee
+ing_fert = digestato_t_anual * precio_fert
+ing_co2 = co2e_total_anual * bono_co2
+
+ing_tot = ing_elec + ing_tip + ing_fert + ing_co2
+flujo_neto = ing_tot - opex
+
+wacc = wacc_pct / 100.0
+flujos = [-capex] + [flujo_neto] * 20
+van = sum(f / ((1 + wacc) ** t) for t, f in enumerate(flujos))
+
+# Cálculo de TIR
+tir = 0.0
+if capex > 0 and flujo_neto > 0 and flujo_neto * 20 > capex:
+    lo, hi = -0.5, 2.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if sum(f / ((1 + mid) ** t) for t, f in enumerate(flujos)) > 0:
+            lo = mid
+        else:
+            hi = mid
+    tir = ((lo + hi) / 2) * 100
+
+pri = capex / flujo_neto if flujo_neto > 0 else 0.0
+
+st.subheader("Indicadores financieros del proyecto")
+
+e1, e2, e3 = st.columns(3)
+e1.metric("Inversión Total (CAPEX)", f"${capex:,.2f} USD")
+e2.metric("Costos Operativos (OPEX)", f"${opex:,.2f} USD/año")
+e3.metric("Beneficios Totales Anuales", f"${ing_tot:,.2f} USD/año")
+
+e4, e5, e6 = st.columns(3)
+e4.metric("Valor Actual Neto (VAN)", f"${van:,.2f} USD")
+e5.metric("Tasa Interna de Retorno (TIR)", f"{tir:.2f} %")
+e6.metric("Periodo de Recuperación (PRI)", f"{pri:.2f} años" if pri > 0 else "No recupera")
+
+if van > 0:
+    st.success("El proyecto es económicamente viable (VAN > 0 y TIR superior a la tasa de descuento).")
+elif capex > 0:
+    st.warning("Con los parámetros actuales el VAN es negativo. Ajusta las tarifas o la escala del proyecto.")
+
+
 
 
 
