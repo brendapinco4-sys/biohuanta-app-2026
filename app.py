@@ -245,4 +245,47 @@ col4, col5 = st.columns(2)
 col4.metric("Electricidad bruta", f"{electricidad_bruta:,.2f} kWh/día")
 col5.metric("Electricidad neta", f"{electricidad_neta:,.2f} kWh/día")
 
+st.divider()
+
+st.header("6. Dimensionamiento del biodigestor")
+
+st.write(
+    "Calcula el volumen de trabajo del biodigestor "
+    "según el caudal diario de alimentación y el tiempo "
+    "de retención hidráulica."
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    tiempo_retencion = st.number_input(
+        "Tiempo de retención hidráulica (días)",
+        min_value=1,
+        value=30,
+        step=1,
+        key="tiempo_retencion"
+    )
+
+with col2:
+    margen_seguridad = st.number_input(
+        "Margen de seguridad (%)",
+        min_value=0,
+        max_value=100,
+        value=20,
+        step=5,
+        key="margen_seguridad"
+    )
+
+# Caudal de alimentación aproximado:
+# residuos húmedos + agua de dilución (densidad ~ 1000 kg/m³)
+caudal_alimentacion = (residuos_aprovechables + agua_kg_dia) / 1000
+volumen_trabajo = caudal_alimentacion * tiempo_retencion
+volumen_diseno = volumen_trabajo * (1 + margen_seguridad / 100)
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Alimentación diaria", f"{caudal_alimentacion:,.2f} m³/día")
+col2.metric("Volumen de trabajo", f"{volumen_trabajo:,.2f} m³")
+col3.metric("Volumen de diseño", f"{volumen_diseno:,.2f} m³")
+
+
 
