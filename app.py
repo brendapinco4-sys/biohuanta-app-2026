@@ -177,3 +177,72 @@ col3.metric(
     f"{agua_kg_dia / 1000:.3f} t/día"
 )
 
+st.divider()
+
+st.header("5. Producción de biogás y metano")
+
+st.write(
+    "Estima la producción diaria de biogás y metano a partir "
+    "de los sólidos volátiles disponibles."
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    rendimiento_biogas = st.number_input(
+        "Rendimiento de biogás (m³/kg SV)",
+        min_value=0.0,
+        value=0.45,
+        step=0.05,
+        key="rendimiento_biogas"
+    )
+    porcentaje_metano = st.number_input(
+        "Contenido de metano (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=60.0,
+        step=1.0,
+        key="porcentaje_metano"
+    )
+
+with col2:
+    eficiencia_electrica = st.number_input(
+        "Eficiencia eléctrica del generador (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=35.0,
+        step=1.0,
+        key="eficiencia_electrica"
+    )
+    autoconsumo = st.number_input(
+        "Autoconsumo eléctrico (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=10.0,
+        step=1.0,
+        key="autoconsumo"
+    )
+
+pci_metano = 9.97  # Poder calorífico inferior del metano (kWh/m³)
+
+# Producción de gases
+biogas_m3_dia = sv_kg_dia * rendimiento_biogas
+metano_m3_dia = biogas_m3_dia * (porcentaje_metano / 100)
+
+# Energía química del metano
+energia_bruta = metano_m3_dia * pci_metano
+
+# Generación eléctrica
+electricidad_bruta = energia_bruta * (eficiencia_electrica / 100)
+electricidad_neta = electricidad_bruta * (1 - autoconsumo / 100)
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Biogás", f"{biogas_m3_dia:,.2f} m³/día")
+col2.metric("Metano", f"{metano_m3_dia:,.2f} m³/día")
+col3.metric("Energía química", f"{energia_bruta:,.2f} kWh/día")
+
+col4, col5 = st.columns(2)
+col4.metric("Electricidad bruta", f"{electricidad_bruta:,.2f} kWh/día")
+col5.metric("Electricidad neta", f"{electricidad_neta:,.2f} kWh/día")
+
+
