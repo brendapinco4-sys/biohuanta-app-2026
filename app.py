@@ -6,92 +6,105 @@ st.set_page_config(
     layout="wide"
 )
 
-# Estilos visuales
-st.markdown("""
-<style>
-.stApp {
-    background-color: #f4f8f5;
-}
-.titulo {
-    color: #14532d;
-    font-size: 42px;
-    font-weight: bold;
-}
-.subtitulo {
-    color: #47735a;
-    font-size: 19px;
-}
-.tarjeta {
-    background-color: white;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #dce9df;
-}
-</style>
-""", unsafe_allow_html=True)
+st.title("🌱 BIOHUANTA")
+st.subheader("Simulador de digestión anaerobia de residuos sólidos municipales")
+st.divider()
 
-# Encabezado
-st.markdown('<p class="titulo">🌱 BIOHUANTA</p>',
-            unsafe_allow_html=True)
+st.header("1. Caracterización de residuos sólidos")
+st.write(
+    "Ingresa los datos de la población y las características "
+    "de los residuos municipales que serán aprovechados."
+)
 
-st.markdown(
-    '<p class="subtitulo">Sistema de valorización energética '
-    'de residuos sólidos municipales mediante digestión anaerobia</p>',
-    unsafe_allow_html=True
+st.info(
+    "Utiliza datos de tu proyecto o fuentes oficiales. "
+    "Los valores iniciales están en cero para evitar asumir datos no verificados."
+)
+
+# Datos de entrada
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Datos de generación")
+    poblacion = st.number_input(
+        "Población atendida (habitantes)",
+        min_value=0,
+        value=0,
+        step=100
+    )
+
+    gpc = st.number_input(
+        "Generación per cápita (kg/hab/día)",
+        min_value=0.0,
+        value=0.0,
+        step=0.01
+    )
+
+with col2:
+    st.subheader("Composición y aprovechamiento")
+    fraccion_organica = st.number_input(
+        "Residuos orgánicos (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=0.0,
+        step=0.5
+    )
+
+    eficiencia = st.number_input(
+        "Eficiencia de recolección y segregación (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=0.0,
+        step=1.0
+    )
+
+st.divider()
+
+# Cálculos
+residuos_totales = poblacion * gpc
+residuos_organicos = residuos_totales * (fraccion_organica / 100)
+residuos_aprovechables = residuos_organicos * (eficiencia / 100)
+
+st.header("2. Resultados de residuos aprovechables")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Residuos municipales",
+    f"{residuos_totales / 1000:.3f} t/día"
+)
+
+col2.metric(
+    "Residuos orgánicos",
+    f"{residuos_organicos / 1000:.3f} t/día"
+)
+
+col3.metric(
+    "Residuos aprovechables",
+    f"{residuos_aprovechables / 1000:.3f} t/día"
 )
 
 st.divider()
 
-# Presentación
-st.header("Bienvenido al simulador")
+st.subheader("3. Fórmula utilizada")
+
+st.latex(
+    r"R_a = P \times GPC \times F_o \times E"
+)
 
 st.write("""
-Esta plataforma permite evaluar el aprovechamiento de los residuos
-sólidos orgánicos municipales del distrito de Huanta mediante
-la tecnología de digestión anaerobia.
+Donde:
 
-El sistema permitirá estimar la producción de biogás, el potencial
-energético, los impactos ambientales y la rentabilidad económica
-del proyecto.
+- Ra: residuos orgánicos aprovechables (kg/día).
+- P: población atendida (habitantes).
+- GPC: generación per cápita (kg/hab/día).
+- Fo: fracción orgánica expresada como decimal.
+- E: eficiencia de recolección y segregación expresada como decimal.
 """)
 
-# Indicadores principales
-col1, col2, col3 = st.columns(3)
+if residuos_aprovechables > 0:
+    st.success("Cálculo realizado correctamente.")
+else:
+    st.warning("Ingresa los datos para obtener los resultados.")
 
-with col1:
-    st.metric("Tecnología", "Digestión anaerobia")
-
-with col2:
-    st.metric("Producto principal", "Biogás")
-
-with col3:
-    st.metric("Aplicación", "Huanta")
-
-st.divider()
-
-st.subheader("Módulos del simulador")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.markdown("### ⚙️ Evaluación técnica")
-    st.write("Cálculo de residuos aprovechables, sólidos, biogás y energía.")
-
-with col2:
-    st.markdown("### 💰 Evaluación económica")
-    st.write("Inversión, costos operativos, VAN, TIR y periodo de recuperación.")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.markdown("### 🌎 Evaluación ambiental")
-    st.write("Estimación de emisiones evitadas y aprovechamiento del digestato.")
-
-with col2:
-    st.markdown("### 🏭 Tecnologías")
-    st.write("Tipos de biodigestores y aplicaciones del biogás.")
-
-st.divider()
-
-st.caption("Proyecto académico de Ingeniería Ambiental | Huanta, Perú")
-   
+st.caption("BioHuanta | Proyecto académico de Ingeniería Ambiental")
