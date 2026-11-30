@@ -376,3 +376,70 @@ with col2:
 
 
 
+st.divider()
+
+st.header("8. Marco normativo ambiental peruano")
+
+st.write(
+    "Esta sección presenta las principales disposiciones "
+    "legales relacionadas con la gestión de residuos sólidos, "
+    "la valorización energética y la evaluación ambiental."
+)
+
+norma = st.selectbox(
+    "Selecciona una norma para conocer su aplicación",
+    [
+        "Decreto Legislativo 1278",
+        "Ley 32212",
+        "Decreto Supremo 014-2017-MINAM",
+        "Decreto Supremo 001-2022-MINAM",
+        "Ley 27446 y Decreto Supremo 019-2009-MINAM",
+        "Decreto Legislativo 1002"
+    ],
+    key="norma_ambiental"
+)
+
+normas_info = {
+    "Decreto Legislativo 1278": """
+    **Ley de Gestión Integral de Residuos Sólidos.**
+    Establece principios, obligaciones y responsabilidades para la gestión integral de los residuos sólidos en el Perú.
+    
+    **Aplicación en BioHuanta:** Sustenta la economía circular, el aprovechamiento y la valorización energética de los residuos orgánicos municipales.
+    """,
+    "Ley 32212": """
+    **Ley que modifica la Ley de Gestión Integral de Residuos Sólidos (publicada en diciembre de 2024).**
+    Actualiza disposiciones sobre el manejo, la infraestructura y la gobernanza de los residuos sólidos municipales y no municipales.
+    
+    **Aplicación en BioHuanta:** Brinda el marco legal vigente para el diseño y operación de plantas de valorización en municipalidades como Huanta.
+    """,
+    "Decreto Supremo 014-2017-MINAM": """
+    **Reglamento del Decreto Legislativo 1278.**
+    Regula los procesos operativos de segregación en la fuente, recolección selectiva, acondicionamiento y valorización de residuos.
+    
+    **Aplicación en BioHuanta:** Define los requisitos técnicos para las plantas de valorización de residuos sólidos orgánicos.
+    """,
+    "Decreto Supremo 001-2022-MINAM": """
+    **Decreto Supremo que modifica el Reglamento del D. Leg. 1278.**
+    Precisa criterios técnicos para la infraestructura de valorización, compostaje, digestión anaerobia y comercialización de subproductos.
+    
+    **Aplicación en BioHuanta:** Respalda el aprovechamiento del biogás y el uso del digestato estabilizado como mejorador de suelos.
+    """,
+    "Ley 27446 y Decreto Supremo 019-2009-MINAM": """
+    **Ley del Sistema Nacional de Evaluación de Impacto Ambiental (SEIA) y su Reglamento.**
+    Establece la obligatoriedad de identificar, prevenir y mitigar los impactos ambientales de proyectos de inversión pública o privada.
+    
+    **Aplicación en BioHuanta:** Determina la certificación ambiental aplicable antes de construir e implementar una planta de digestión anaerobia.
+    """,
+    "Decreto Legislativo 1002": """
+    **Decreto Legislativo de Promoción de la Inversión para la Generación de Electricidad con el Uso de Energías Renovables.**
+    Declara de interés nacional el aprovechamiento de Recursos Energéticos Renovables (RER), incluyendo la biomasa y el biogás.
+    
+    **Aplicación en BioHuanta:** Promueve la generación eléctrica a partir del biogás obtenido de los residuos sólidos orgánicos.
+    """
+}
+
+st.info(normas_info[norma])
+
+
+
+
