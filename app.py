@@ -744,6 +744,65 @@ if van > 0:
 elif capex > 0:
     st.warning("Con los parámetros actuales el VAN es negativo. Ajusta las tarifas o la escala del proyecto.")
 
+st.divider()
+
+st.header("13. Equivalencia en Soles (S/) y Gráficos Financieros")
+
+tipo_cambio = st.number_input(
+    "Tipo de cambio referencial (S/ por 1 USD)",
+    min_value=1.0,
+    max_value=10.0,
+    value=3.75,
+    step=0.05,
+    key="tipo_cambio"
+)
+
+s1, s2, s3, s4 = st.columns(4)
+s1.metric("CAPEX (Soles)", f"S/ {capex * tipo_cambio:,.2f}")
+s2.metric("OPEX Anual (Soles)", f"S/ {opex * tipo_cambio:,.2f}")
+s3.metric("Ingresos Anuales (Soles)", f"S/ {ing_tot * tipo_cambio:,.2f}")
+s4.metric("VAN a 20 años (Soles)", f"S/ {van * tipo_cambio:,.2f}")
+
+if capex > 0:
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    st.subheader("Visualización del flujo de caja e ingresos")
+
+    acum = np.cumsum(flujos)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4))
+
+    # Gráfico 1: Flujo de caja acumulado en 20 años
+    colores = ['#e76f51' if val < 0 else '#2a9d8f' for val in acum]
+    ax1.bar(range(21), (acum * tipo_cambio) / 1000.0, color=colores)
+    ax1.axhline(0, color='black', lw=1)
+    ax1.set_title("Flujo de Caja Acumulado (Miles de Soles S/)")
+    ax1.set_xlabel("Año del proyecto")
+    ax1.set_ylabel("Miles de S/")
+    ax1.grid(True, axis='y', linestyle='--', alpha=0.5)
+
+    # Gráfico 2: Composición de ingresos anuales
+    etiquetas_ing = ['Electricidad', 'Tipping Fee', 'Biofertilizante', 'Bonos CO₂']
+    valores_ing = [
+        (ing_elec * tipo_cambio) / 1000.0,
+        (ing_tip * tipo_cambio) / 1000.0,
+        (ing_fert * tipo_cambio) / 1000.0,
+        (ing_co2 * tipo_cambio) / 1000.0
+    ]
+    ax2.barh(etiquetas_ing, valores_ing, color=['#0f4c5c', '#2a9d8f', '#e9c46a', '#f4a261'])
+    ax2.set_title("Ingresos Anuales por Fuente (Miles de Soles S/ año)")
+    ax2.set_xlabel("Miles de S/ año")
+    ax2.grid(True, axis='x', linestyle='--', alpha=0.5)
+
+    plt.tight_layout()
+    st.pyplot(fig)
+
+st.divider()
+st.caption(
+    "BioHuanta | Universidad Nacional Autónoma de Huanta (UNAH) — "
+    "Escuela Profesional de Ingeniería Ambiental | Asignatura: Energías Renovables 2026"
+)
+
 
 
 
