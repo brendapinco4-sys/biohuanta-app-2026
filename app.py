@@ -108,3 +108,72 @@ else:
     st.warning("Ingresa los datos para obtener los resultados.")
 
 st.caption("BioHuanta | Proyecto académico de Ingeniería Ambiental")
+
+st.divider()
+
+st.header("4. Caracterización de la materia orgánica")
+
+st.write(
+    "Determina el contenido de sólidos totales y sólidos volátiles "
+    "de los residuos orgánicos que ingresarán al biodigestor."
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    porcentaje_st = st.number_input(
+        "Sólidos totales (ST) respecto al residuo húmedo (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=25.0,
+        step=1.0,
+        key="porcentaje_st"
+    )
+
+with col2:
+    porcentaje_sv = st.number_input(
+        "Sólidos volátiles (SV) respecto a los ST (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=80.0,
+        step=1.0,
+        key="porcentaje_sv"
+    )
+
+porcentaje_mezcla = st.number_input(
+    "Concentración objetivo de ST en la mezcla (%)",
+    min_value=1.0,
+    max_value=30.0,
+    value=10.0,
+    step=0.5,
+    key="porcentaje_mezcla"
+)
+
+# Cálculos en kg/día
+st_kg_dia = residuos_aprovechables * (porcentaje_st / 100)
+sv_kg_dia = st_kg_dia * (porcentaje_sv / 100)
+
+# Agua de dilución para alcanzar la concentración objetivo
+agua_kg_dia = max(
+    0,
+    (st_kg_dia / (porcentaje_mezcla / 100))
+    - residuos_aprovechables
+)
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Sólidos totales",
+    f"{st_kg_dia / 1000:.3f} t/día"
+)
+
+col2.metric(
+    "Sólidos volátiles",
+    f"{sv_kg_dia / 1000:.3f} t/día"
+)
+
+col3.metric(
+    "Agua de dilución",
+    f"{agua_kg_dia / 1000:.3f} t/día"
+)
+
