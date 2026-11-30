@@ -287,5 +287,92 @@ col1.metric("Alimentación diaria", f"{caudal_alimentacion:,.2f} m³/día")
 col2.metric("Volumen de trabajo", f"{volumen_trabajo:,.2f} m³")
 col3.metric("Volumen de diseño", f"{volumen_diseno:,.2f} m³")
 
+st.divider()
+
+st.header("7. Tecnologías de digestión anaerobia")
+
+st.write(
+    "En esta sección se presentan las principales tecnologías "
+    "utilizadas para transformar residuos orgánicos en biogás."
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    tipo_digestion = st.selectbox(
+        "Selecciona el tipo de digestión",
+        ["Digestión húmeda", "Digestión seca"]
+    )
+
+    if tipo_digestion == "Digestión húmeda":
+        st.info(
+            "**Digestión húmeda (8–12 % ST):** Mezcla bombeable con agua, "
+            "requiere sistemas de agitación continua y facilita el transporte "
+            "de la alimentación en el reactor."
+        )
+    else:
+        st.info(
+            "**Digestión seca (20–40 % ST):** Trabaja con residuos de alto "
+            "contenido de sólidos, requiere menor volumen de reactor y "
+            "consume poca agua de dilución."
+        )
+
+    tipo_reactor = st.selectbox(
+        "Selecciona el tipo de biodigestor",
+        [
+            "Reactor de mezcla completa (CSTR)",
+            "Biodigestor tipo laguna cubierta",
+            "Biodigestor de flujo pistón (PFR)",
+            "Biodigestor tubular / geomembrana"
+        ]
+    )
+
+    if tipo_reactor == "Reactor de mezcla completa (CSTR)":
+        st.write("**CSTR:** Ideal para residuos orgánicos municipales triturados y diluidos; permite un control preciso de temperatura y agitación.")
+    elif tipo_reactor == "Biodigestor tipo laguna cubierta":
+        st.write("**Laguna cubierta:** Bajo costo de inversión y operación sencilla, recomendado cuando se dispone de amplias áreas de terreno.")
+    elif tipo_reactor == "Biodigestor de flujo pistón (PFR)":
+        st.write("**Flujo pistón:** Adecuado para mezclas más espesas (digestión semiseca) sin necesidad de agitación mecánica intensa.")
+    else:
+        st.write("**Tubular / geomembrana:** Tecnología económica y modular, útil para proyectos piloto o escalas descentralizadas.")
+
+with col2:
+    regimen_temp = st.selectbox(
+        "Régimen de temperatura",
+        ["Mesofílico (35–40 °C)", "Termofílico (50–55 °C)"]
+    )
+
+    if regimen_temp == "Mesofílico (35–40 °C)":
+        st.info(
+            "**Régimen mesofílico:** Proceso más estable, menor consumo "
+            "energético para calentamiento y alta tolerancia a variaciones "
+            "en la composición de los residuos."
+        )
+    else:
+        st.info(
+            "**Régimen termofílico:** Mayor velocidad de degradación y "
+            "producción de biogás, además de mejor higienización del digestato, "
+            "aunque requiere mayor control y energía térmica."
+        )
+
+    uso_biogas = st.selectbox(
+        "Aprovechamiento del biogás",
+        [
+            "Generación eléctrica",
+            "Cogeneración (electricidad y calor)",
+            "Energía térmica directa",
+            "Purificación a biometano"
+        ]
+    )
+
+    if uso_biogas == "Generación eléctrica":
+        st.write("**Electricidad:** Uso de motogeneradores a biogás para abastecer la planta o inyectar energía a la red.")
+    elif uso_biogas == "Cogeneración (electricidad y calor)":
+        st.write("**Cogeneración (CHP):** Aprovecha tanto la electricidad como el calor de escape para calefaccionar el biodigestor.")
+    elif uso_biogas == "Energía térmica directa":
+        st.write("**Calor directo:** Combustión en calderas o quemadores para procesos industriales o secado del digestato.")
+    else:
+        st.write("**Biometano:** Remoción de CO₂ y H₂S para obtener gas equivalente al gas natural vehicular o domiciliario.")
+
 
 
