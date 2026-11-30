@@ -528,6 +528,100 @@ col2.metric("CO₂e evitado por metano", f"{co2e_metano_dia:,.2f} t/día")
 col3.metric("CO₂e evitado por electricidad", f"{co2e_electricidad_dia:,.2f} t/día")
 col4.metric("Potencial anual estimado", f"{co2e_total_anual:,.2f} t CO₂e/año")
 
+st.divider()
+
+st.header("10. Experiencias peruanas de biodigestión")
+
+st.write(
+    "Se presentan experiencias académicas y proyectos "
+    "desarrollados en el Perú relacionados con la producción "
+    "de biogás y el aprovechamiento de residuos orgánicos."
+)
+
+caso = st.selectbox(
+    "Selecciona una experiencia peruana",
+    [
+        "Camal Municipal de Jaén - Cajamarca",
+        "Cochopampa - Chota",
+        "Cieneguilla - Lima"
+    ],
+    key="caso_peru"
+)
+
+casos = {
+    "Camal Municipal de Jaén - Cajamarca": """
+    **Tipo de experiencia:** Diseño propuesto de un sistema de biodigestores.
+    - **Residuos estimados:** 646.5 kg/día de residuos orgánicos.
+    - **Tecnología propuesta:** Tres reactores tubulares en serie/paralelo.
+    - **Biogás estimado:** 18.91 m³/día.
+    - **Aplicación:** Aprovechamiento energético térmico para las operaciones del camal.
+    - **Nota académica:** Corresponde a una propuesta de ingeniería desarrollada en una investigación universitaria, no a una planta comercial en operación.
+    """,
+    "Cochopampa - Chota": """
+    **Tipo de experiencia:** Implementación a pequeña escala en zona rural (Cajamarca).
+    - **Sustrato principal:** Estiércol de cuy y otros animales menores.
+    - **Tecnología utilizada:** Biodigestor prefabricado de 750 litros (0.75 m³).
+    - **Productos obtenidos:** Biogás para uso doméstico y biol fertilizante.
+    - **Aplicación:** Demostración de economía circular rural y manejo sanitario de excretas.
+    """,
+    "Cieneguilla - Lima": """
+    **Tipo de experiencia:** Proyecto de investigación y extensión universitaria (UNALM).
+    - **Institución:** Universidad Nacional Agraria La Molina.
+    - **Tecnología utilizada:** Biodigestores anaerobios adaptados a residuos agropecuarios y orgánicos.
+    - **Aplicación:** Producción de biogás para cocción de alimentos y aprovechamiento del biol como biofertilizante en parcelas agrícolas.
+    """
+}
+
+st.info(casos[caso])
+
+st.divider()
+
+st.header("11. Aprovechamiento y manejo del digestato")
+
+st.write(
+    "El digestato es el efluente estabilizado resultante de la digestión anaerobia. "
+    "Rico en nutrientes (nitrógeno, fósforo y potasio), puede valorizarse en agricultura "
+    "previo tratamiento y control de calidad ambiental."
+)
+
+uso_digestato = st.selectbox(
+    "Selecciona una aplicación o etapa de manejo del digestato",
+    [
+        "Separación de fases (líquida y sólida)",
+        "Biofertilizante líquido (Biol)",
+        "Mejorador de suelos / Compostaje (Fracción sólida)",
+        "Controles ambientales y sanitarios obligatorios"
+    ],
+    key="uso_digestato"
+)
+
+digestato_info = {
+    "Separación de fases (líquida y sólida)": """
+    **Acondicionamiento primario:**
+    Mediante decantación, filtros prensa o tamices se separa el digestato crudo en dos subproductos:
+    - **Fracción líquida (biol):** Concentra nutrientes solubles de rápida absorción para fertirriego.
+    - **Fracción sólida (biosólido):** Rica en materia orgánica fibrosa, ideal para compostaje posterior.
+    """,
+    "Biofertilizante líquido (Biol)": """
+    **Uso agrícola en cultivos locales:**
+    - Aporta nitrógeno amoniacal, fósforo, potasio y fitohormonas naturales.
+    - Mejora la actividad microbiana del suelo y reduce la dependencia de fertilizantes sintéticos en la agricultura de Huanta.
+    """,
+    "Mejorador de suelos / Compostaje (Fracción sólida)": """
+    **Estabilización aeróbica complementaria:**
+    - La fracción sólida se somete a maduración aeróbica (compostaje) para reducir humedad, eliminar compuestos fitotóxicos y estabilizar la materia orgánica.
+    - Se emplea en recuperación de suelos degradados, viveros municipales y áreas verdes.
+    """,
+    "Controles ambientales y sanitarios obligatorios": """
+    **Garantía de inocuidad (D.S. 001-2022-MINAM y normativa sanitaria):**
+    - **Control microbiológico:** Verificación de ausencia de patógenos (*Salmonella*, coliformes termotolerantes y huevos de helmintos).
+    - **Control físico-químico:** Monitoreo de pH, conductividad eléctrica, relación C/N y metales pesados antes de su aplicación al suelo.
+    """
+}
+
+st.success(digestato_info[uso_digestato])
+
+
 
 
 
